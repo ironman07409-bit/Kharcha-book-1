@@ -1,0 +1,30 @@
+:root{--bg:#eef3f1;--card:#fff;--fg:#14231f;--mute:#566a64;--line:#cbd8d3;--accent:#0b6b55;--on:#fff;--bad:#a52f2f}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1715;--card:#18221f;--fg:#e6efec;--mute:#99ada7;--line:#2c3b36;--accent:#4fc3a1;--on:#06231b;--bad:#ff8f8f;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:480px;margin:auto;display:grid;gap:20px}
+h1,h2{margin:0}h1{font-size:1.25rem}h2{font-size:1rem}
+a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px;min-width:0}
+#dash{display:grid;gap:20px}
+label{display:grid;gap:4px;font-size:.9rem;color:var(--mute);min-width:0}
+.check{display:flex;gap:8px;align-items:center}
+input,select,button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px;width:100%;min-width:0}
+input[type=checkbox]{width:18px;height:18px;flex:none}
+button{cursor:pointer}button:disabled{opacity:.6}
+.primary{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600}
+.hero{background:linear-gradient(145deg,#0d3b30,#071c17);color:#f4efe0;border:1px solid #b99a55;border-radius:20px;padding:20px;display:grid;gap:10px}
+.hero h1{color:#e2c47e}.hero label{color:#c3d3cc}
+.hero input,.hero button{background:#0f2d25;color:#f4efe0;border-color:#47655a;color-scheme:dark}
+#who{overflow-wrap:anywhere;color:#c3d3cc}
+#total{font-size:2.8rem;font-weight:700;overflow-wrap:anywhere}
+.track{height:8px;border-radius:8px;background:#23493d;overflow:hidden}
+#fill{height:100%;width:0;background:#e2c47e}#fill.over{background:#ff8f8f}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+li:last-child{border:0}
+li span{flex:1;min-width:0;overflow-wrap:anywhere}
+li button{width:auto;padding:4px 10px;color:var(--bad)}
+#msg{margin:0;padding:12px;border:1px solid var(--accent);border-radius:12px}
+#msg.error{border-color:var(--bad);color:var(--bad)}

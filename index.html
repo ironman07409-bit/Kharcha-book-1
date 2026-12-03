@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kharcha Book</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<p id="msg" role="alert" hidden></p>
+<p id="loading">Loading…</p>
+
+<form id="login" class="card" hidden>
+  <h1>Log in to Kharcha Book</h1>
+  <label>Email ID<input name="email" type="email" autocomplete="email" required></label>
+  <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+  <label class="check"><input name="show" type="checkbox" data-show> Show password</label>
+  <label class="check"><input name="remember" type="checkbox" checked> Remember me on this device</label>
+  <button class="primary">Log in</button>
+  <a href="#forgot">Forgot password?</a>
+  <a href="#register">Create new account</a>
+  <button type="button" id="resend" hidden>Resend verification email</button>
+</form>
+
+<form id="register" class="card" hidden>
+  <h1>Create account</h1>
+  <label>Full name<input name="name" autocomplete="name" maxlength="80" required></label>
+  <label>Email ID<input name="email" type="email" autocomplete="email" required></label>
+  <label>Password (8 or more characters)<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+  <label>Confirm password<input name="confirm" type="password" autocomplete="new-password" minlength="8" required></label>
+  <label class="check"><input type="checkbox" data-show> Show password</label>
+  <label class="check"><input name="terms" type="checkbox" required> <span>I accept the <a href="terms.html" target="_blank" rel="noopener">terms and conditions</a></span></label>
+  <button class="primary">Create account</button>
+  <a href="#login">I already have an account</a>
+</form>
+
+<form id="forgot" class="card" hidden>
+  <h1>Forgot password</h1>
+  <label>Email ID<input name="email" type="email" autocomplete="email" required></label>
+  <button class="primary">Send reset link</button>
+  <a href="#login">Back to login</a>
+</form>
+
+<form id="reset" class="card" hidden>
+  <h1>Set a new password</h1>
+  <label>New password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+  <label>Confirm new password<input name="confirm" type="password" autocomplete="new-password" minlength="8" required></label>
+  <label class="check"><input type="checkbox" data-show> Show password</label>
+  <button class="primary">Save new password</button>
+</form>
+
+<div id="dash" hidden>
+  <header class="hero">
+    <h1>Kharcha Book</h1>
+    <div id="who"></div>
+    <label>Month<input type="month" id="month"></label>
+    <div id="total">₹0</div>
+    <div class="track"><div id="fill"></div></div>
+    <div id="left"></div>
+    <button type="button" id="logout">Log out</button>
+  </header>
+  <form id="add" class="card">
+    <label>Amount (₹)<input name="amount" type="number" inputmode="decimal" min="0.01" max="9999999999" step="0.01" required></label>
+    <label>Category<select name="category"><option>Food</option><option>Travel</option><option>Bills</option><option>Shopping</option><option>Health</option><option>Study</option><option>Other</option></select></label>
+    <label>Date<input name="spent_on" type="date" required></label>
+    <label>Note<input name="note" maxlength="80"></label>
+    <button class="primary">Add expense</button>
+  </form>
+  <section class="card"><h2>By category</h2><ul id="cats"></ul></section>
+  <section class="card"><h2>Entries</h2><ul id="list"></ul></section>
+  <form id="profile" class="card">
+    <h2>Profile</h2>
+    <label>Full name<input name="name" maxlength="80" required></label>
+    <label>Monthly budget (₹)<input name="budget" type="number" min="0" max="9999999999" step="1"></label>
+    <button class="primary">Save profile</button>
+    <a href="#reset">Change password</a>
+  </form>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
